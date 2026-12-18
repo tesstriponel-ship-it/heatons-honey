@@ -40,20 +40,24 @@ input::placeholder{color:#8F887A}
 .hh-m-pad{padding:24px 20px !important}
 .hh-m-stack{flex-direction:column !important;align-items:flex-start !important;gap:16px !important}
 }
+@media (max-width:760px){
+section,footer,header{height:auto !important}
+h1,h2,p{width:auto !important;max-width:100% !important}
+}
 </style>
 <style>#app:empty{min-height:100vh}</style>
 </head>
 <body>
 <div id="app"></div>
 <template id="view">
-<div style="font-family: 'Work Sans', system-ui, sans-serif; font-weight: 300; color: #2A2722; background: #FAF8F3; min-height: 100%">
+<div style="font-family: Work Sans, system-ui, sans-serif; font-weight: 300; color: #2A2722; background: #FAF8F3; min-height: 100%">
 
 <header style="border-bottom: 1px solid #E4DED1">
 <div class="hh-m-px" style="max-width: 1160px; margin: 0 auto; padding: 24px 40px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap">
 <a href="index.html" aria-label="Heatons Honey, back to home" style="display: block; color: #2A2722">
 <svg viewBox="-10 38 642 372" width="90" height="52" role="img" aria-label="Heatons Honey" fill="none" stroke="currentColor" stroke-width="14" stroke-linejoin="miter" stroke-miterlimit="2"><path d="M0 50V390M90 50V390M0 220H90"/><path d="M180 100H120V200H180M120 150H170"/><path d="M198 200L236 100L274 200M211 166H261"/><path d="M292 100H362M327 100V200"/><path d="M420 88L460.0 119.0V181.0L420 212L380.0 181.0V119.0Z"/><path d="M478 200V100L542 200V100"/><path d="M620 116C612 104 600 100 590 100C572 100 562 110 562 124C562 140 576 146 591 150C606 154 620 160 620 176C620 191 608 200 590 200C576 200 566 194 560 184"/><path d="M180 230L240.0 272.5V357.5L180 400L120.0 357.5V272.5Z"/><path d="M283 390V240L363 390V240"/><path d="M482 240H406V390H482M406 315H474"/><path d="M526 240L574 315L622 240M574 315V390"/></svg>
 </a>
-<a href="index.html" style="display: inline-flex; align-items: center; min-height: 44px; font-family: 'Josefin Sans', sans-serif; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; text-decoration: none">Back to the shop</a>
+<a href="index.html" style="display: inline-flex; align-items: center; min-height: 44px; font-family: Josefin Sans, sans-serif; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; text-decoration: none">Back to the shop</a>
 </div>
 </header>
 
@@ -61,8 +65,8 @@ input::placeholder{color:#8F887A}
 <div class="hh-m-px hh-m-py" style="max-width: 1160px; margin: 0 auto; padding: 64px 40px 120px">
 
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 56px">
-<h1 style="margin: 0; font-family: 'Josefin Sans', sans-serif; font-weight: 300; font-size: 32px; letter-spacing: 0.12em; text-transform: uppercase">Order for <span style="font-family: 'Cormorant Garamond', serif; font-style: italic; text-transform: none; letter-spacing: 0.01em; font-size: 1.15em">collection</span></h1>
-<ol aria-label="Order steps" style="margin: 0; padding: 0; list-style: none; display: flex; gap: 28px; flex-wrap: wrap; font-family: 'Josefin Sans', sans-serif; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase">
+<h1 style="margin: 0; font-family: Josefin Sans, sans-serif; font-weight: 300; font-size: 32px; letter-spacing: 0.12em; text-transform: uppercase">Order for <span style="font-family: Cormorant Garamond, serif; font-style: italic; text-transform: none; letter-spacing: 0.01em; font-size: 1.15em">collection</span></h1>
+<ol aria-label="Order steps" style="margin: 0; padding: 0; list-style: none; display: flex; gap: 28px; flex-wrap: wrap; font-family: Josefin Sans, sans-serif; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase">
 <sc-for list="{{ steps }}" as="s" hint-placeholder-count="3">
 <li aria-current="{{ s.current }}" style="padding-bottom: 8px; border-bottom: 1px solid {{ s.line }}; color: {{ s.color }}">{{ s.num }} {{ s.label }}</li>
 </sc-for>
@@ -75,13 +79,13 @@ input::placeholder{color:#8F887A}
 
 <sc-if value="{{ isStep1 }}" hint-placeholder-val="{{ true }}">
 <section aria-labelledby="s1" style="display: flex; flex-direction: column; gap: 32px">
-<h2 id="s1" style="margin: 0; font-family: 'Josefin Sans', sans-serif; font-weight: 400; font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: #6E675B">Your basket</h2>
+<h2 id="s1" style="margin: 0; font-family: Josefin Sans, sans-serif; font-weight: 400; font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: #6E675B">Your basket</h2>
 <sc-if value="{{ emptyBasket }}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 72px 24px; border-top: 1px solid #E4DED1; border-bottom: 1px solid #E4DED1; text-align: center">
 <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2A2722" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8.5h13l-1.1 11.5H6.6z"></path><path d="M9.5 8.5V7a2.5 2.5 0 0 1 5 0v1.5"></path></svg>
-<p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 24px">Your basket is empty</p>
+<p style="margin: 0; font-family: Cormorant Garamond, serif; font-style: italic; font-size: 24px">Your basket is empty</p>
 <p style="margin: 0; font-size: 15px; color: #4A453B">Add honey or candles from the shop, then come back to choose a collection day.</p>
-<a class="hh-btn-line" href="index.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 30px; border: 1px solid #2A2722; text-decoration: none; font-family: 'Josefin Sans', sans-serif; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase">Browse the shop</a>
+<a class="hh-btn-line" href="index.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 30px; border: 1px solid #2A2722; text-decoration: none; font-family: Josefin Sans, sans-serif; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase">Browse the shop</a>
 </div>
 </sc-if>
 <sc-if value="{{ hasItems }}" hint-placeholder-val="{{ true }}">
@@ -92,7 +96,7 @@ input::placeholder{color:#8F887A}
 <img src="{{ p.img }}" alt="" style="max-width: 68px; max-height: 74px; width: auto; height: auto">
 </div>
 <div style="flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
-<p style="margin: 0; font-family: 'Josefin Sans', sans-serif; font-size: 15px; letter-spacing: 0.14em; text-transform: uppercase">{{ p.name }}</p>
+<p style="margin: 0; font-family: Josefin Sans, sans-serif; font-size: 15px; letter-spacing: 0.14em; text-transform: uppercase">{{ p.name }}</p>
 <p style="margin: 0; font-size: 14px; color: #6E675B">{{ p.detail }}</p>
 <p style="margin: 4px 0 0; font-size: 15px">{{ p.priceLabel }}</p>
 </div>
@@ -107,16 +111,16 @@ input::placeholder{color:#8F887A}
 </sc-if>
 <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #4A453B">Collection only. You'll choose a day to collect from SK4 3NQ next.</p>
 <div style="display: flex; justify-content: flex-end">
-<button class="hh-btn-dark" type="button" onClick="{{ toStep2 }}" disabled="{{ emptyBasket }}" style="min-height: 52px; padding: 0 34px; background: #2A2722; color: #FAF8F3; border: 0; cursor: pointer; font-family: 'Josefin Sans', sans-serif; font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase">CHOOSE A COLLECTION DAY</button>
+<button class="hh-btn-dark" type="button" onClick="{{ toStep2 }}" disabled="{{ emptyBasket }}" style="min-height: 52px; padding: 0 34px; background: #2A2722; color: #FAF8F3; border: 0; cursor: pointer; font-family: Josefin Sans, sans-serif; font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase">CHOOSE A COLLECTION DAY</button>
 </div>
 </section>
 </sc-if>
 
 <sc-if value="{{ isStep2 }}" hint-placeholder-val="{{ false }}">
 <section aria-labelledby="s2" style="display: flex; flex-direction: column; gap: 32px">
-<h2 id="s2" style="margin: 0; font-family: 'Josefin Sans', sans-serif; font-weight: 400; font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: #6E675B">Choose a collection day</h2>
+<h2 id="s2" style="margin: 0; font-family: Josefin Sans, sans-serif; font-weight: 400; font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: #6E675B">Choose a collection day</h2>
 <div style="display: flex; flex-direction: column; gap: 12px">
-<p style="margin: 0; font-family: 'Josefin Sans', sans-serif; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: #6E675B">Next available</p>
+<p style="margin: 0; font-family: Josefin Sans, sans-serif; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: #6E675B">Next available</p>
 <div role="group" aria-label="Next available collection days" style="display: flex; flex-wrap: wrap; gap: 8px">
 <sc-for list="{{ quick }}" as="q" hint-placeholder-count="4">
 <button class="hh-day" type="button" onClick="{{ q.pick }}" aria-pressed="{{ q.pressed }}" style="min-height: 44px; padding: 0 18px; border: 1px solid {{ q.border }}; border-radius: 999px; background: {{ q.bg }}; color: {{ q.fg }}; cursor: pointer; font-size: 14px">{{ q.label }}</button>
@@ -128,10 +132,10 @@ input::placeholder{color:#8F887A}
 <div style="border: 1px solid #E4DED1; padding: 20px 20px 16px; background: #FFFDF8">
 <div style="display: flex; align-items: center; justify-content: space-between; padding-bottom: 12px">
 <button class="hh-btn-ghost" type="button" onClick="{{ prevMonth }}" disabled="{{ cantPrev }}" aria-label="Previous month" style="width: 44px; height: 44px; border: 0; border-radius: 999px; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-<p aria-live="polite" style="margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 24px">{{ monthLabel }}</p>
+<p aria-live="polite" style="margin: 0; font-family: Cormorant Garamond, serif; font-style: italic; font-size: 24px">{{ monthLabel }}</p>
 <button class="hh-btn-ghost" type="button" onClick="{{ nextMonth }}" disabled="{{ cantNext }}" aria-label="Next month" style="width: 44px; height: 44px; border: 0; border-radius: 999px; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
 </div>
-<div aria-hidden="true" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); padding: 10px 0 8px; border-top: 1px solid #E4DED1; text-align: center; font-family: 'Josefin Sans', sans-serif; font-size: 11px; letter-spacing: 0.16em; color: #6E675B">
+<div aria-hidden="true" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); padding: 10px 0 8px; border-top: 1px solid #E4DED1; text-align: center; font-family: Josefin Sans, sans-serif; font-size: 11px; letter-spacing: 0.16em; color: #6E675B">
 <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
 </div>
 <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 4px">
@@ -146,9 +150,9 @@ input::placeholder{color:#8F887A}
 </div>
 
 <div style="display: flex; flex-direction: column; gap: 16px">
-<p style="margin: 0; font-family: 'Josefin Sans', sans-serif; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: #6E675B">Time</p>
+<p style="margin: 0; font-family: Josefin Sans, sans-serif; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: #6E675B">Time</p>
 <sc-if value="{{ hasDate }}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 24px; line-height: 1.2">{{ dateLong }}</p>
+<p style="margin: 0; font-family: Cormorant Garamond, serif; font-style: italic; font-size: 24px; line-height: 1.2">{{ dateLong }}</p>
 <div role="group" aria-label="Collection time" style="display: flex; flex-direction: column; gap: 8px">
 <sc-for list="{{ slots }}" as="t" hint-placeholder-count="3">
 <button class="hh-day" type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.pressed }}" style="min-height: 52px; padding: 0 18px; display: flex; align-items: center; justify-content: space-between; border: 1px solid {{ t.border }}; background: {{ t.bg }}; color: {{ t.fg }}; cursor: pointer; font-size: 15px; font-variant-numeric: tabular-nums"><span>{{ t.label }}</span><span aria-hidden="true" style="font-size: 13px">{{ t.mark }}</span></button>
@@ -162,8 +166,8 @@ input::placeholder{color:#8F887A}
 </div>
 
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-top: 8px">
-<button class="hh-btn-text" type="button" onClick="{{ toStep1 }}" style="min-height: 48px; padding: 0; background: transparent; border: 0; cursor: pointer; font-family: 'Josefin Sans', sans-serif; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase">Back</button>
-<button class="hh-btn-dark" type="button" onClick="{{ toStep3 }}" disabled="{{ cantStep3 }}" style="min-height: 52px; padding: 0 34px; background: #2A2722; color: #FAF8F3; border: 0; cursor: pointer; font-family: 'Josefin Sans', sans-serif; font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase">Continue</button>
+<button class="hh-btn-text" type="button" onClick="{{ toStep1 }}" style="min-height: 48px; padding: 0; background: transparent; border: 0; cursor: pointer; font-family: Josefin Sans, sans-serif; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase">Back</button>
+<button class="hh-btn-dark" type="button" onClick="{{ toStep3 }}" disabled="{{ cantStep3 }}" style="min-height: 52px; padding: 0 34px; background: #2A2722; color: #FAF8F3; border: 0; cursor: pointer; font-family: Josefin Sans, sans-serif; font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase">Continue</button>
 </div>
 </section>
 </sc-if>
@@ -191,18 +195,18 @@ input::placeholder{color:#8F887A}
 </div>
 
 <aside class="hh-m-pad" aria-label="Order summary" style="flex: 1 1 300px; min-width: 0; background: {{ tint }}; padding: 36px; display: flex; flex-direction: column; gap: 18px; font-size: 15px">
-<p style="margin: 0 0 4px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 24px">Your order</p>
+<p style="margin: 0 0 4px; font-family: Cormorant Garamond, serif; font-style: italic; font-size: 24px">Your order</p>
 <sc-for list="{{ lines }}" as="l" hint-placeholder-count="2">
 <div style="display: flex; justify-content: space-between; gap: 12px"><span>{{ l.qty }} × {{ l.name }}</span><span>{{ l.total }}</span></div>
 </sc-for>
 <sc-if value="{{ emptyBasket }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #5E584C">Nothing added yet</p></sc-if>
 <div style="display: flex; justify-content: space-between; gap: 12px"><span>Delivery</span><span>Collection</span></div>
 <div style="border-top: 1px solid #D8CDAF; padding-top: 18px; display: flex; flex-direction: column; gap: 6px">
-<span style="font-family: 'Josefin Sans', sans-serif; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: #5E584C">Collecting</span>
+<span style="font-family: Josefin Sans, sans-serif; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: #5E584C">Collecting</span>
 <span style="line-height: 1.5">{{ collectLabel }}</span>
 <span style="color: #5E584C">SK4 3NQ, full address on confirmation</span>
 </div>
-<div style="border-top: 1px solid #D8CDAF; padding-top: 18px; display: flex; justify-content: space-between; align-items: baseline"><span style="font-family: 'Josefin Sans', sans-serif; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase">Total</span><span style="font-size: 20px">{{ totalLabel }}</span></div>
+<div style="border-top: 1px solid #D8CDAF; padding-top: 18px; display: flex; justify-content: space-between; align-items: baseline"><span style="font-family: Josefin Sans, sans-serif; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase">Total</span><span style="font-size: 20px">{{ totalLabel }}</span></div>
 </aside>
 </div>
 </div>

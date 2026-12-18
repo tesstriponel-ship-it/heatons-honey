@@ -19,17 +19,6 @@
   },
   "products": [
     {
-      "id": "honey",
-      "name": "Heatons Honey",
-      "detail": "340g jar",
-      "page": "honey.html",
-      "price": 1200,
-      "squareVariationId": "",
-      "tile": "assets/tile-honey.webp",
-      "image": "assets/honey-jar.webp",
-      "alt": "A 340g jar of Heatons Honey"
-    },
-    {
       "id": "beehive",
       "name": "Beehive candle",
       "detail": "Candle",
@@ -51,6 +40,17 @@
       "tile": "assets/tile-honeycomb-bee.webp",
       "image": "assets/honeycomb-bee-candle.webp",
       "alt": "A round honeycomb-textured candle with a bee on top"
+    },
+    {
+      "id": "honey",
+      "name": "Heatons Honey",
+      "detail": "340g jar",
+      "page": "honey.html",
+      "price": 1200,
+      "squareVariationId": "",
+      "tile": "assets/tile-honey.webp",
+      "image": "assets/honey-jar.webp",
+      "alt": "A 340g jar of Heatons Honey"
     },
     {
       "id": "pillar",

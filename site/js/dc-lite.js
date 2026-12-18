@@ -5,6 +5,7 @@
 (function () {
   var BIND = /\{\{\s*([\w$.]+)\s*\}\}/g;
   var SINGLE = /^\s*\{\{\s*([\w$.]+)\s*\}\}\s*$/;
+  var VIDS = {}; /* videos are kept across re-renders so they don't restart */
   var BOOL = { disabled: 1, checked: 1, hidden: 1, selected: 1, required: 1, open: 1 };
 
   function lookup(path, scope) {
@@ -29,6 +30,8 @@
         for (var j = 0; j < list.length; j++) { var s = Object.create(scope); s[as] = list[j]; render(parent, n.childNodes, s); }
         continue;
       }
+      var vkey = tag === 'video' ? text(n.getAttribute('src') || '', scope) : null;
+      if (vkey && VIDS[vkey]) { parent.appendChild(VIDS[vkey]); continue; }
       var el = n.namespaceURI && n.namespaceURI !== 'http://www.w3.org/1999/xhtml'
         ? document.createElementNS(n.namespaceURI, n.tagName) : document.createElement(tag);
       for (var a = 0; a < n.attributes.length; a++) {
@@ -39,9 +42,10 @@
           continue;
         }
         if (BOOL[name] && SINGLE.test(val)) { if (single(val, scope)) el.setAttribute(name, ''); continue; }
-        el.setAttribute(name, text(val, scope));
+        try { el.setAttribute(name, text(val, scope)); } catch (e) { /* skip a malformed attribute rather than blank the page */ }
       }
       if (tag === 'input' && el.hasAttribute('value')) el.value = el.getAttribute('value');
+      if (vkey) { if (el.hasAttribute('muted')) { el.muted = true; el.defaultMuted = true; } VIDS[vkey] = el; }
       render(el, (n.content || n).childNodes, scope);
       parent.appendChild(el);
     }

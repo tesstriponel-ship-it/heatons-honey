@@ -40,20 +40,24 @@ input::placeholder{color:#8F887A}
 .hh-m-pad{padding:24px 20px !important}
 .hh-m-stack{flex-direction:column !important;align-items:flex-start !important;gap:16px !important}
 }
+@media (max-width:760px){
+section,footer,header{height:auto !important}
+h1,h2,p{width:auto !important;max-width:100% !important}
+}
 </style>
 <style>#app:empty{min-height:100vh}</style>
 </head>
 <body>
 <div id="app"></div>
 <template id="view">
-<div style="font-family: 'Work Sans', system-ui, sans-serif; font-weight: 300; color: #2A2722; background: #FAF8F3; min-height: 100%">
+<div style="font-family: Work Sans, system-ui, sans-serif; font-weight: 300; color: #2A2722; background: #FAF8F3; min-height: 100%">
 
 <header style="border-bottom: 1px solid #E4DED1">
 <div class="hh-m-px" style="max-width: 1160px; margin: 0 auto; padding: 24px 40px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap">
 <a href="index.html" aria-label="Heatons Honey, back to home" style="display: block; color: #2A2722">
 <svg viewBox="-10 38 642 372" width="90" height="52" role="img" aria-label="Heatons Honey" fill="none" stroke="currentColor" stroke-width="14" stroke-linejoin="miter" stroke-miterlimit="2"><path d="M0 50V390M90 50V390M0 220H90"/><path d="M180 100H120V200H180M120 150H170"/><path d="M198 200L236 100L274 200M211 166H261"/><path d="M292 100H362M327 100V200"/><path d="M420 88L460.0 119.0V181.0L420 212L380.0 181.0V119.0Z"/><path d="M478 200V100L542 200V100"/><path d="M620 116C612 104 600 100 590 100C572 100 562 110 562 124C562 140 576 146 591 150C606 154 620 160 620 176C620 191 608 200 590 200C576 200 566 194 560 184"/><path d="M180 230L240.0 272.5V357.5L180 400L120.0 357.5V272.5Z"/><path d="M283 390V240L363 390V240"/><path d="M482 240H406V390H482M406 315H474"/><path d="M526 240L574 315L622 240M574 315V390"/></svg>
 </a>
-<a href="index.html" style="display: inline-flex; align-items: center; min-height: 44px; font-family: 'Josefin Sans', sans-serif; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; text-decoration: none">Back to the shop</a>
+<a href="index.html" style="display: inline-flex; align-items: center; min-height: 44px; font-family: Josefin Sans, sans-serif; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; text-decoration: none">Back to the shop</a>
 </div>
 </header>
 
