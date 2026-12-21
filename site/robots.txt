@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://heatonshoney.co.uk/sitemap.xml
